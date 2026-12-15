@@ -1,0 +1,462 @@
+
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>Digitalización Express | Presencia digital simple para negocios locales</title>
+  <meta name="description" content="Micrositios rápidos para negocios de barrio, con catálogo, código QR para tu mostrador y consultas directas por WhatsApp.">
+  <link rel="canonical" href="/digitalstore-demo/">
+  <link rel="icon" href="/digitalstore-demo/static/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Digitalización Express | Presencia digital simple para negocios locales">
+  <meta property="og:description" content="Micrositios rápidos para negocios de barrio, con catálogo, código QR para tu mostrador y consultas directas por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/digitalstore-demo/">
+  <link rel="stylesheet" href="/digitalstore-demo/static/css/app.css">
+  <style>
+    .landing-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .landing-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .landing-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .landing-nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .landing-nav a:hover {
+      color: var(--teal);
+    }
+    @media (max-width: 768px) {
+      .landing-header {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .landing-brand {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .landing-nav {
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        justify-content: flex-start;
+      }
+      .landing-nav a {
+        font-size: 13px;
+      }
+    }
+    .landing-hero {
+      padding: 64px 20px 48px;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .landing-hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 12px 0 16px;
+      color: var(--ink);
+    }
+    .landing-hero p {
+      font-size: clamp(16px, 2.5vw, 19px);
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0 auto 28px;
+      max-width: 680px;
+    }
+    .landing-hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .landing-section {
+      padding: 56px 20px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .section-title-wrap h2 {
+      font-size: clamp(24px, 4vw, 32px);
+      margin: 6px 0;
+      letter-spacing: -0.02em;
+    }
+    .section-title-wrap p {
+      color: var(--muted);
+      margin: 0;
+    }
+    .landing-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .feature-card h3 {
+      font-size: 18px;
+      margin: 12px 0 8px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .feature-step-num {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .demo-container {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      margin-top: 24px;
+    }
+    .demo-preview-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      max-width: 600px;
+      margin: 0 auto;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+    .demo-preview-header {
+      background: #193c34;
+      color: white;
+      padding: 20px 24px;
+    }
+    .demo-preview-header h4 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .demo-preview-header span {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    .demo-preview-body {
+      padding: 20px 24px;
+    }
+    .demo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .demo-item:last-child {
+      border-bottom: none;
+    }
+    .faq-list {
+      display: grid;
+      gap: 16px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .faq-item h3 {
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+    .faq-item p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .commercial-notice {
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      max-width: 680px;
+      margin: 32px auto 0;
+    }
+    .landing-footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body class="panel-body">
+  <header class="landing-header">
+    <a href="/" class="landing-brand">
+      <span class="brand-mark">D</span>
+      <span>Digitalización Express</span>
+    </a>
+    <nav class="landing-nav" aria-label="Navegación principal">
+      <a href="#como-funciona">¿Cómo funciona?</a>
+      <a href="#que-incluye">Qué incluye</a>
+      <a href="#demo">Vista previa</a>
+      <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
+      <a href="/digitalstore-demo/panel/" class="button button-quiet button-small">Acceso al panel</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <span class="eyebrow">PRESENCIA DIGITAL SIMPLE PARA NEGOCIOS LOCALES</span>
+      <h1>Tu negocio en internet, claro y sin complicaciones.</h1>
+      <p>
+        Un micrositio rápido y elegante para tu local o servicio, con catálogo actualizado,
+        código QR para tu mostrador y consultas directas a tu WhatsApp. Sin aplicaciones pesadas ni costos mensuales obligatorios.
+      </p>
+      <div class="landing-hero-actions">
+        <a href="#demo" class="button button-primary button-large">Ver vista previa</a>
+        <a href="/digitalstore-demo/panel/" class="button button-secondary button-large">Acceso al panel</a>
+      </div>
+    </section>
+
+    <section class="landing-section" id="el-problema">
+      <div class="section-title-wrap">
+        <span class="eyebrow">EL RETO DEL COMERCIO DE BARRIO</span>
+        <h2>¿Por qué las redes sociales no son suficientes?</h2>
+        <p>Tus clientes buscan respuestas directas, no perderse en historias o publicaciones antiguas.</p>
+      </div>
+      <div class="landing-grid-3">
+        <div class="feature-card">
+          <h3>Precios y horarios ocultos</h3>
+          <p>En redes, la información se dispersa entre mensajes y fotos viejas. Un micrositio mantiene tus horarios, dirección y carta siempre claros.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Sin comisiones abusivas</h3>
+          <p>No eres una tienda de marketplace: las consultas llegan directamente a tu propio WhatsApp comercial sin intermediarios ni cobros por venta.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Fácil de escanear en tu local</h3>
+          <p>Un cliente en tu mostrador puede escanear tu código QR, ver tu catálogo completo y guardarte en sus contactos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="como-funciona">
+      <div class="section-title-wrap">
+        <span class="eyebrow">FLUJO ÁGIL</span>
+        <h2>¿Cómo funciona Digitalización Express?</h2>
+        <p>Tres pasos sencillos para que tu comercio tenga presencia en la web.</p>
+      </div>
+      <div class="landing-grid-3">
+        <div class="feature-card">
+          <span class="feature-step-num">1</span>
+          <h3>Recopilación express</h3>
+          <p>Tomamos tus datos esenciales: nombre, dirección o cobertura, horarios, fotos representativas y lista de productos o servicios principales.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-step-num">2</span>
+          <h3>Creación del micrositio</h3>
+          <p>Configuramos tu página optimizada para celulares con diseño limpio, carga ultra rápida y enlace directo a tu número de WhatsApp.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-step-num">3</span>
+          <h3>Kit de impresión y QR</h3>
+          <p>Recibes tu enlace web y material imprimible (tarjeta y cartel) con tu código QR oficial para colocar en tu mostrador o vitrina.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="que-incluye">
+      <div class="section-title-wrap">
+        <span class="eyebrow">CARACTERÍSTICAS</span>
+        <h2>Todo lo necesario para atender bien</h2>
+        <p>Diseñado específicamente para el comercio local independiente.</p>
+      </div>
+      <div class="landing-grid-3">
+        <div class="feature-card">
+          <h3>Catálogo con promociones</h3>
+          <p>Publica productos o servicios con precios transparentes y promociones con fecha de vigencia que caducan automáticamente sin enredos.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Consulta agrupada por WhatsApp</h3>
+          <p>Tus clientes pueden seleccionar varios artículos a la vez y enviar un mensaje unificado y ordenado para consultar disponibilidad.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Kit de impresión y redes sociales</h3>
+          <p>Genera tarjetas, carteles y piezas gráficas para historias o publicaciones (1080x1080 y 1080x1920) con código QR directo a tu catálogo.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Horarios y ubicación claros</h3>
+          <p>Horarios regulares, avisos de días especiales y botón directo a Google Maps para que nadie llegue cuando el local esté cerrado.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Panel de gestión simple</h3>
+          <p>Edita tus datos de forma rápida y directa desde cualquier celular o computador: sin conocimientos técnicos ni instalaciones complejas.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Sin descargas para el cliente</h3>
+          <p>Tus clientes no tienen que instalar nada ni crear cuentas. Abren el enlace o escanean el QR al instante.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="modalidades">
+      <div class="section-title-wrap">
+        <span class="eyebrow">MODALIDADES DE TRABAJO</span>
+        <h2>Opciones a la medida de tu tiempo</h2>
+        <p>Tú decides si prefieres gestionarlo tú mismo o contar con apoyo.</p>
+      </div>
+      <div class="landing-grid-3">
+        <div class="feature-card">
+          <h3>Creación Inicial</h3>
+          <p>Configuración completa del micrositio, carga de catálogo base y entrega del kit imprimible con QR listo para operar.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Mantenimiento Opcional</h3>
+          <p>Acompañamiento periódico para actualizar fotos, cartas de temporada, nuevos precios y promociones sin que debas ocuparte de la pantalla.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Autoservicio</h3>
+          <p>Panel de gestión para tu negocio que te permite modificar precios, horarios y ofertas cuando lo necesites.</p>
+        </div>
+      </div>
+
+      <div class="commercial-notice">
+        <strong>Condiciones e implementación local:</strong>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #854d0e;">
+          Para conocer las condiciones de implementación del piloto en tu barrio o consultar disponibilidad, contacta directamente al equipo del proyecto.
+        </p>
+      </div>
+    </section>
+
+    <section class="landing-section" id="demo">
+      <div class="section-title-wrap">
+        <span class="eyebrow">VISTA PREVIA DE EJEMPLO</span>
+        <h2>Mira cómo se ve un micrositio</h2>
+        <p>Ejemplo estático con datos ficticios para explorar la experiencia visual y la consulta agrupada.</p>
+      </div>
+
+      <div class="demo-container">
+        <div class="demo-preview-card">
+          <div class="demo-preview-header">
+            <h4>Panadería y Café La Esquina</h4>
+            <span>Cafetería y Panadería de Barrio · Providencia, Santiago</span>
+          </div>
+          <div class="demo-preview-body">
+            <p style="font-size: 13px; color: var(--muted); margin: 0 0 16px;">
+              Horario hoy: 08:30 a 19:30 · Consulta disponibilidad por WhatsApp
+            </p>
+            <div class="demo-item">
+              <div>
+                <strong>Café de Especialidad Filtrado</strong><br>
+                <small class="muted">Grano tostado localmente, método V60 o Chemex.</small>
+              </div>
+              <div style="text-align: right;">
+                <strong>$3.500</strong>
+              </div>
+            </div>
+            <div class="demo-item">
+              <div>
+                <strong>Croissant Artesanal de Mantequilla</strong><br>
+                <small style="color: #b45309; font-weight: 700;">Promoción · 2x1 hasta fin de semana</small>
+              </div>
+              <div style="text-align: right;">
+                <strong style="color: #b45309;">$2.800</strong>
+              </div>
+            </div>
+            <div class="demo-item">
+              <div>
+                <strong>Hogaza Pan de Masa Madre (750g)</strong><br>
+                <small class="muted">Harina orgánica y fermentación lenta.</small>
+              </div>
+              <div style="text-align: right;">
+                <strong>$4.500</strong>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px; padding: 14px; background: #f0fdfa; border-radius: 8px; border: 1px solid #ccfbf1;">
+              <p style="font-size: 13px; color: #0f766e; margin: 0; line-height: 1.4;">
+                💡 <strong>Consulta Agrupada:</strong> En el micrositio activo, los clientes pueden presionar «+ Consultar varios» para preparar un mensaje con múltiples productos y cantidades en un solo envío.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="preguntas-frecuentes">
+      <div class="section-title-wrap">
+        <span class="eyebrow">FAQ</span>
+        <h2>Preguntas Frecuentes</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>¿Necesito descargar alguna aplicación o programa?</h3>
+          <p>No. Tanto tú para administrar como tus clientes para consultar acceden directamente desde el navegador web de cualquier teléfono o computador.</p>
+        </div>
+        <div class="faq-item">
+          <h3>¿Puedo cambiar mis precios y horarios después?</h3>
+          <p>Sí. Tienes acceso al panel de gestión de tu negocio para actualizar precios, horarios regulares o feriados especiales en cualquier momento de manera ágil y autónoma.</p>
+        </div>
+        <div class="faq-item">
+          <h3>¿Se realizan pagos en línea dentro del sitio?</h3>
+          <p>No. El micrositio está pensado para exhibición de catálogo y contacto directo. Los clientes consultan disponibilidad por WhatsApp y la compra se concreta directamente con tu negocio.</p>
+        </div>
+        <div class="faq-item">
+          <h3>¿Cómo llegan los clientes al micrositio?</h3>
+          <p>Puedes compartir tu enlace en la biografía de Instagram, en estados de WhatsApp o imprimir el código QR incluido para que lo escaneen en tu mostrador.</p>
+        </div>
+        <div class="faq-item">
+          <h3>¿Las imágenes descargadas del kit para redes se actualizan solas?</h3>
+          <p>No. Las imágenes en formato PNG son fijas. Si una promoción caduca o cambias un precio, puedes descargar una nueva pieza vigente; en cualquier caso, el código QR de la imagen siempre dirige a tu catálogo web con los datos actualizados en tiempo real.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <p>Digitalización Express · Presencia digital para el comercio local independiente</p>
+    <p><a href="/digitalstore-demo/panel/" style="color: var(--teal); font-weight: 600;">Ingresar al Panel de Gestión</a></p>
+  </footer>
+</body>
+</html>
